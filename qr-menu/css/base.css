@@ -1,0 +1,187 @@
+/* Happy Cat — ortak tasarım tokenları ve bileşenler (bkz. docs/KONTRAT.md)
+   Dil: basılı bir kafe menüsü. İnce mürekkep çizgileri, düz renk blokları, serif tipografi.
+   Offset gölge, hap buton, gradyan, emoji süsü YOK. */
+
+:root {
+  --hc-cream: #F3EADC;
+  --hc-paper: #FAF5EC;
+  --hc-orange: #E9822E;
+  --hc-orange-deep: #B85E16;
+  --hc-orange-soft: #F5DCC0;
+  --hc-orange-text: #9A4A0F;   /* küçük turuncu metin: krem/kağıt üstünde AA (≥4.7:1) */
+  --hc-ink: #2A1C13;
+  --hc-ink-soft: #6E5847;
+  --hc-line: rgba(42, 28, 19, .18);
+  --hc-rule: 1.5px solid var(--hc-ink);
+
+  /* v3 fontları: el çizimi eskizlerle uyumlu, sıcak ve "basılı menü" hissi */
+  --hc-font-display: "Young Serif", Georgia, "Times New Roman", serif; /* başlıklar; tek ağırlık, italik YOK */
+  --hc-font-text: "Lora", Georgia, "Times New Roman", serif;           /* gövde, ürün adı, kaligrafik italik */
+  --hc-font-ui: "Lora", Georgia, serif;                                /* fiyat, buton: sans yok, hepsi serif */
+  --hc-font-hand: "Kalam", "Segoe Print", "Bradley Hand", cursive;      /* sadece küçük el yazısı notlar */
+
+  --hc-radius: 6px;
+
+  --hc-max: 680px;
+  --hc-gutter: clamp(18px, 5vw, 28px);
+  --hc-header-h: 56px;
+  --hc-ease: cubic-bezier(.2, .8, .2, 1);
+
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--hc-cream);
+  color: var(--hc-ink);
+  font-family: var(--hc-font-text);
+  font-size: 17px;
+  line-height: 1.45;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  font-variant-numeric: lining-nums;
+}
+
+img { max-width: 100%; display: block; }
+
+/* Kağıt dokusu: çok hafif gren — ekran yerine basılı kağıt hissi */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none;
+  opacity: .07; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .11 0 0 0 0 .07 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+button { font: inherit; color: inherit; }
+
+:focus-visible { outline: 2px solid var(--hc-orange-deep); outline-offset: 3px; }
+
+.hc-sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Tipografi ---------- */
+
+.hc-title {
+  font-family: var(--hc-font-display);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 9.6vw, 2.9rem);
+  line-height: 1.04;
+  letter-spacing: -.015em;
+  margin: 0;
+  color: var(--hc-ink);
+}
+.hc-title em, .hc-amp {
+  font-family: var(--hc-font-text); font-style: italic; font-weight: 400;
+  color: var(--hc-orange-deep);
+}
+
+/* Küçük üst etiket: büyük harf değil, italik serif — basılı menüdeki "Paşa'nın önerisi" gibi */
+.hc-eyebrow {
+  font-family: var(--hc-font-hand);
+  font-style: normal;
+  font-size: 1.08rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--hc-orange-text);
+  margin: 0;
+}
+
+/* El yazısı not (kalemle yazılmış gibi) */
+.hc-hand { font-family: var(--hc-font-hand); font-style: normal; font-weight: 400; line-height: 1.15; }
+
+.hc-italic {
+  font-family: var(--hc-font-text);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hc-ink-soft);
+}
+
+/* ---------- Butonlar ---------- */
+
+.hc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 46px; padding: .55em 1.2em;
+  font-family: var(--hc-font-ui); font-weight: 600; font-size: .98rem; letter-spacing: 0;
+  color: var(--hc-ink); background: transparent;
+  border: var(--hc-rule); border-radius: var(--hc-radius);
+  cursor: pointer; text-decoration: none;
+  transition: background .15s, color .15s, transform .1s;
+}
+.hc-btn:hover { background: var(--hc-paper); }
+.hc-btn:active { transform: translateY(1px); }
+.hc-btn--primary { background: var(--hc-ink); color: var(--hc-paper); }
+.hc-btn--primary:hover { background: #3d2a1d; }
+.hc-btn[disabled] { opacity: .4; cursor: not-allowed; transform: none; }
+
+/* Metin bağlantısı görünümlü buton */
+.hc-link {
+  display: inline-flex; align-items: center; min-height: 44px;
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font-family: var(--hc-font-text); font-style: italic; font-size: 1rem;
+  color: var(--hc-orange-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+}
+
+/* ---------- Kart ---------- */
+
+.hc-card {
+  background: var(--hc-paper);
+  border: var(--hc-rule);
+  border-radius: var(--hc-radius);
+}
+
+/* ---------- Seçim kutusu (burç, keyif, zorluk) ---------- */
+
+.hc-chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4em;
+  min-height: 46px; padding: .45em .9em;
+  font-family: var(--hc-font-text); font-weight: 500; font-size: 1rem;
+  background: transparent; color: var(--hc-ink);
+  border: 1px solid var(--hc-ink-soft); border-radius: var(--hc-radius);
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.hc-chip:hover { border-color: var(--hc-ink); }
+.hc-chip[aria-pressed="true"], .hc-chip[aria-selected="true"] {
+  background: var(--hc-ink); border-color: var(--hc-ink); color: var(--hc-paper);
+}
+
+/* ---------- Mürekkep damgası (HC.stampSVG) ---------- */
+
+.hc-stamp {
+  display: block; width: 92px; height: 92px; flex: none;
+  color: var(--hc-orange-deep);
+  transform: rotate(-12deg);
+  mix-blend-mode: multiply;          /* kağıda basılmış gibi; koyu zeminde .hc-stamp--light kullan */
+  pointer-events: none;
+}
+.hc-stamp--light { color: var(--hc-orange); mix-blend-mode: normal; }
+.hc-stamp--ink { color: var(--hc-ink); }
+/* Damga vurma: büyükten küçülerek "tak" diye oturur */
+.hc-stamp--in { animation: hc-stamp-in .42s cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes hc-stamp-in {
+  0% { opacity: 0; transform: rotate(-4deg) scale(1.6); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: rotate(-12deg) scale(1); }
+}
+
+/* ---------- El çizimi çizgi ---------- */
+/* Cetvelle değil kalemle çekilmiş ayırıcı. Bir <hr class="hc-handline"> ya da boş div yeter. */
+.hc-handline {
+  display: block; height: 8px; margin: 14px 0; border: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M1 4.6 C 40 3.2 70 5.4 110 4.1 S 190 3.1 230 4.6 S 300 5.6 340 3.9 S 380 3.6 399 4.4' fill='none' stroke='%232A1C13' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* ---------- Hareket ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,52 @@
+/* /admin uyarı sayfası: yetkisiz gezenlere Paşa'dan nazik bir uyarı. */
+.uyari {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 40px var(--hc-gutter, 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.uyari__pasa {
+  width: min(260px, 70vw);
+  height: auto;
+  margin-bottom: 8px;
+}
+.uyari__ust {
+  margin: 0 0 6px;
+  font-family: var(--hc-font-hand);
+  font-size: 1.15rem;
+  color: var(--hc-orange-text);
+}
+.uyari__baslik {
+  margin: 0 0 12px;
+  font-family: var(--hc-font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  line-height: 1.2;
+  color: var(--hc-ink);
+  text-wrap: balance;
+}
+.uyari__metin {
+  margin: 0 0 28px;
+  font-family: var(--hc-font-text);
+  font-style: italic;
+  color: var(--hc-ink-soft);
+}
+.uyari__buton {
+  display: inline-block;
+  padding: 12px 26px;
+  border: var(--hc-rule);
+  border-radius: var(--hc-radius);
+  background: var(--hc-orange);
+  color: var(--hc-ink);
+  font-family: var(--hc-font-ui);
+  font-weight: 600;
+  text-decoration: none;
+}
+.uyari__buton:hover { background: var(--hc-orange-deep); color: var(--hc-paper); }
+.uyari__buton:focus-visible { outline: 2px solid var(--hc-ink); outline-offset: 3px; }

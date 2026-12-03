@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy Cat · Paşa'nın Yeri</title>
+  <meta name="description" content="Happy Cat Breakfast & Coffee — Paşa'nın Yeri. Menümüz, Paşa'nın önerileri ve pati eşleştirme oyunu.">
+  <meta name="theme-color" content="#F3EADC">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/logo-192.png">
+  <meta property="og:title" content="Happy Cat · Paşa'nın Yeri">
+  <meta property="og:description" content="Kahvaltı, kahve ve bir turuncu kedi. Menümüz burada.">
+  <meta property="og:image" content="https://happycatcoffee.online/assets/img/logo-512.png">
+  <meta property="og:url" content="https://happycatcoffee.online/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400&family=Lora:ital,wght@0,400..600;1,400..600&family=Young+Serif&display=swap">
+
+  <link rel="stylesheet" href="css/base.css?v=22">
+  <link rel="stylesheet" href="css/menu.css?v=22">
+  <link rel="stylesheet" href="css/game.css?v=22">
+  <link rel="stylesheet" href="css/recommend.css?v=22">
+</head>
+<body data-route="menu">
+  <header class="hc-header">
+    <div class="hc-header__inner">
+      <button class="hc-back" type="button" data-go="menu" aria-label="Menüye dön">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="hc-brand" type="button" data-go="menu" aria-label="Happy Cat menü">
+        <img class="hc-brand__logo" src="assets/img/logo-96.webp" alt="" width="38" height="37">
+        <span class="hc-brand__name">Happy Cat</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- MENÜ -->
+    <section class="hc-view" id="view-menu" aria-label="Menü">
+      <h1 class="hc-sr-only">Happy Cat · Breakfast &amp; Coffee · Paşa'nın Yeri — Menü</h1>
+
+      <!-- Paşa'nın iki köşesi: menünün en üstünde, kutuların üstünden Paşa bakar -->
+      <nav class="hc-extras hc-wrap" aria-label="Paşa'nın köşesi">
+        <a class="hc-extra hc-extra--oneri" href="#oneri" data-go="oneri">
+          <img class="hc-extra__art" src="assets/img/pdf-kedi-bakan.webp" alt="" width="120" height="72">
+          <span class="hc-extra__kicker">Ne yesem, ne içsem?</span>
+          <span class="hc-extra__title">Paşa <em>önersin</em></span>
+          <span class="hc-extra__desc">Burcunu ve keyfini söyle, gerisini Paşa halleder.</span>
+          <span class="hc-extra__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="hc-extra hc-extra--oyun" href="#oyun" data-go="oyun">
+          <img class="hc-extra__art" src="assets/img/pdf-kedi-ip-yumagi.webp" alt="" width="132" height="74">
+          <span class="hc-extra__kicker">Siparişin yolda</span>
+          <span class="hc-extra__title">Pati <em>oyunu</em></span>
+          <span class="hc-extra__desc">Kahven gelene kadar Paşa'nın tayfasını bul.</span>
+          <span class="hc-extra__arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+
+      <nav class="hc-pagetabs" aria-label="Menü bölümü" id="page-switch"></nav>
+      <div id="menu-root" class="hc-wrap"></div>
+    </section>
+
+    <!-- PAŞA ÖNERSİN -->
+    <section class="hc-view" id="view-oneri" aria-label="Paşa önersin" hidden>
+      <div id="recommend-root" class="hc-wrap hc-pad"></div>
+    </section>
+
+    <!-- OYUN -->
+    <section class="hc-view" id="view-oyun" aria-label="Pati oyunu" hidden>
+      <div id="game-root" class="hc-wrap hc-pad"></div>
+    </section>
+  </main>
+
+  <button class="hc-top" id="to-top" type="button" aria-label="Menünün başına dön">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>başa</span>
+  </button>
+
+  <script src="data/menu.js?v=22" defer></script>
+  <script src="js/app.js?v=22" defer></script>
+  <script src="js/game.js?v=22" defer></script>
+  <script src="js/recommend.js?v=22" defer></script>
+</body>
+</html>

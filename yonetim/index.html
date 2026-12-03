@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Happy Cat Menü Yönetimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="yonetim.css?v=2">
+</head>
+<body>
+  <noscript><p style="padding:16px">Bu sayfa JavaScript gerektirir.</p></noscript>
+
+  <!-- Karşılama / klasör seçimi -->
+  <main id="karsilama" class="karsilama" hidden>
+    <div class="kart karsilama__kutu">
+      <h1 class="baslik">Happy Cat Menü Yönetimi</h1>
+      <p id="karsilama-metin">Menüyü düzenleyebilmek için Happy Cat Menü klasörünü bir kez seçmen gerekiyor.</p>
+      <p id="karsilama-uyari" class="uyari" role="alert" hidden></p>
+      <div class="karsilama__butonlar">
+        <button type="button" id="btn-sec" class="btn btn--birincil">Happy Cat Menü klasörünü seç</button>
+        <button type="button" id="btn-devam" class="btn btn--birincil" hidden>Kaldığım yerden devam et</button>
+        <button type="button" id="btn-baska" class="btn btn--bag" hidden>Başka klasör seç</button>
+      </div>
+      <p class="not">Seçeceğin klasörün içinde <em>qr-menu</em> ve <em>yonetim</em> klasörleri olmalı (masaüstündeki "Happy Cat Menü").</p>
+    </div>
+  </main>
+
+  <!-- Ana uygulama -->
+  <div id="uygulama" hidden>
+    <header class="ust">
+      <div class="ust__sol">
+        <h1 class="baslik baslik--kucuk">Happy Cat Menü</h1>
+        <span id="test-rozet" class="rozet" hidden>TEST MODU: diske yazılmaz</span>
+      </div>
+      <div class="ust__sag">
+        <span id="durum" class="durum" role="status" aria-live="polite">Her şey kayıtlı</span>
+        <a id="onizle" class="btn" href="/qr-menu/" target="_blank" rel="noopener">Menüyü önizle</a>
+        <button type="button" id="btn-kaydet" class="btn btn--kaydet" disabled>Kaydet</button>
+      </div>
+    </header>
+
+    <div id="bildirim" class="bildirim" role="status" aria-live="polite" hidden></div>
+
+    <div class="duzen">
+      <aside class="yan" aria-label="Sayfa ve kategori seçimi">
+        <div class="alan">
+          <label for="ara" class="etiket">Ürün ara</label>
+          <input type="search" id="ara" class="girdi" placeholder="Ürün adı yaz…" autocomplete="off">
+        </div>
+        <div id="sayfalar" class="sayfalar" role="group" aria-label="Menü sayfası"></div>
+        <nav id="kategoriler" class="kategoriler" aria-label="Kategoriler"></nav>
+      </aside>
+
+      <main class="ana">
+        <div class="ana__ust">
+          <h2 id="liste-baslik" class="baslik baslik--orta"></h2>
+          <button type="button" id="btn-ekle" class="btn btn--birincil">+ Ürün ekle</button>
+        </div>
+        <p id="liste-not" class="not"></p>
+        <ul id="liste" class="liste"></ul>
+      </main>
+    </div>
+
+    <p class="alt-not">Önce fiyatları ve ürünleri düzenle, sonra üstteki <strong>Kaydet</strong> düğmesine bas. Kaydettikten sonra siteyi yayına yüklemeyi unutma.</p>
+  </div>
+
+  <dialog id="duzenle" class="sayfa-kutusu" aria-labelledby="duzenle-baslik"></dialog>
+
+  <script src="cekirdek.js?v=3"></script>
+  <script src="yonetim.js?v=3"></script>
+</body>
+</html>
